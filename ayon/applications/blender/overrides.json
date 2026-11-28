@@ -5,7 +5,7 @@
   "variants": [
     {
       "name": "4-4-3-flake-app",
-      "label": "4.4.3 App",
+      "label": "App",
       "group_label": "4.4.3 Flake",
       "show_grouped": true,
       "executables": {
@@ -25,7 +25,7 @@
     },
     {
       "name": "4-4-3-flake-shell",
-      "label": "4.4.3 Shell",
+      "label": "Shell",
       "group_label": "4.4.3 Flake",
       "show_grouped": true,
       "executables": {

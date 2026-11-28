@@ -5,7 +5,7 @@
   "variants": [
     {
       "name": "20-5-684-flake-app",
-      "label": "20.5.684 App",
+      "label": "App",
       "group_label": "20.5.684 Flake",
       "show_grouped": true,
       "executables": {
@@ -25,7 +25,7 @@
     },
     {
       "name": "20-5-684-flake-shell",
-      "label": "20.5.684 Shell",
+      "label": "Shell",
       "group_label": "20.5.684 Flake",
       "show_grouped": true,
       "executables": {
