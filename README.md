@@ -60,6 +60,7 @@ rm -rf ./${pname}-${version}-linux-rocky9
 
 ```shell
 nix flake update --flake github:michimussato/flake-ayon
+nix flake update --flake /home/michael/git/repos/flake-ayon
 ```
 
 ## flake
