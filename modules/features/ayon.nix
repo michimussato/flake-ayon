@@ -47,7 +47,7 @@
       path = "/data/share/tools/AYON-${version}-linux-rocky9";
 
       profile = ''
-        export PATH=${path}:$PATH
+        export PATH=${path}:''${PATH}
 
         export AYON_LAUNCHER_STORAGE_DIR="/data/share/tools/AYON-deps"
         # Had no effect here:
@@ -59,15 +59,15 @@
         # - affects Ayon
         # However:
         # - Saved session recovery to "/tmp/quit.blend"
-        export TEMP="$XDG_DATA_HOME/OpenStudioLandscapes/OpenStudioLandscapes-Ayon/logs.temp"
-        mkdir -p $TEMP
+        export TEMP="''${XDG_DATA_HOME}/OpenStudioLandscapes/OpenStudioLandscapes-Ayon/logs.temp"
+        mkdir -p ''${TEMP}
 
         # TMP
         # - [x] tested
         # - [x] is effective by itself
         # - affects Ayon and Blender
-        export TMP="$XDG_DATA_HOME/OpenStudioLandscapes/OpenStudioLandscapes-Ayon/logs.tmp"
-        mkdir -p $TMP
+        export TMP="''${XDG_DATA_HOME}/OpenStudioLandscapes/OpenStudioLandscapes-Ayon/logs.tmp"
+        mkdir -p ''${TMP}
 
         # don't remember what this was for:
         # (does not seem to have an effect on the env anyway)
@@ -75,7 +75,7 @@
         # - https://noogle.dev/f/lib/makeLibraryPath/
         export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath [
           pkgs.wayland
-        ]}:$LD_LIBRARY_PATH
+        ]}:''${LD_LIBRARY_PATH}
 
         export AYON_SERVER_URL=https://ayon.openstudiolandscapes.meemoo.ch
         # export AYON_API_USER=ayon_tray
@@ -144,17 +144,17 @@
       # `findmnt --task 1 /data`, which will search `/proc/1/mountinfo` instead
       # of `/proc/$$/mountinfo` (`$$` refers to self `pid`).
       runScript-ayon-launcher = pkgs.writeScriptBin "ayon-${version-dashed}-bin" ''
-        echo "Process ID:" $$
+        echo "Process ID:" ''${$}
 
-        echo "AYON_LAUNCHER_STORAGE_DIR is:" $AYON_LAUNCHER_STORAGE_DIR
+        echo "AYON_LAUNCHER_STORAGE_DIR is:" ''${AYON_LAUNCHER_STORAGE_DIR}
 
         # We can't use `readlink /data` in the container
         # echo "/data points to: $(readlink /data)"
 
         ${pkgs.util-linux}/bin/findmnt --task 1 /mounts/data/sshfs > /dev/null
 
-        # $? represents the last return code
-        if [ $? -gt 0 ]; then
+        # ''${?} represents the last return code
+        if [ ''${?} -gt 0 ]; then
           echo -e "\nIs /data mounted?\n"
           echo "Exitting..."
           read -n 1 -r -s -p $'Press any key to continue...\n'
@@ -165,9 +165,9 @@
           && ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(which ayon) | sort --ignore-leading-blanks --ignore-case | grep -E --color "\b(not found)\b|$" \
           && echo "Launching $(which ayon)" \
           && echo "- with default args \"${builtins.toString ayon-default-args}\"" \
-          && echo "- with extra args \"$@\"" \
+          && echo "- with extra args \"''${@}\"" \
           && echo "..." \
-          && ayon ${builtins.toString ayon-default-args} $@
+          && ayon ${builtins.toString ayon-default-args} ''${@}
       '';
 
     ayon-default-args = [
@@ -205,7 +205,7 @@
           You are now in a ayon ${version} configured environment.
           Call "fhs" to setup File Hierarchy Standard.
 
-          DEFAULT_ARGS = "$DEFAULT_ARGS"
+          DEFAULT_ARGS = "''${DEFAULT_ARGS}"
 
           Available commands:
           $(find ${path} -maxdepth 1 -type f -executable | sort)
@@ -224,13 +224,13 @@
 
           ayon-help() {
             set -x;
-            command ayon $DEFAULT_ARGS --help;
+            command ayon ''${DEFAULT_ARGS} --help;
             set +x;
           }
 
           ayon-interactive() {
             set -x;
-            command ayon $DEFAULT_ARGS interactive;
+            command ayon ''${DEFAULT_ARGS} interactive;
             set +x;
           }
 
