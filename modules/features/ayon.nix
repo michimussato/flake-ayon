@@ -151,23 +151,7 @@
         # We can't use `readlink /data` in the container
         # echo "/data points to: $(readlink /data)"
 
-        # Test
-        ${pkgs.util-linux}/bin/findmnt --task 1 /data > /dev/null
-        # ''${?} represents the last return code
-        RESULT=''${?}
-        echo "Return code: ''${RESULT}"
-
-        if [ ''${RESULT} -gt 0 ]; then
-          echo "Is /data mounted?"
-          read -n 1 -r -s -p $'Press [c] to ignore or [any other] key to exit...\n' key
-          if [[ ''${key} = c ]]
-          then
-            echo "Ignored. Let's continue..."
-          else
-            echo "Exitting..."
-            exit 1
-          fi
-        fi
+        check-data-mounted
 
         echo "Running ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(which ayon)..." \
           && ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(which ayon) | sort --ignore-leading-blanks --ignore-case | grep -E --color "\b(not found)\b|$" \
