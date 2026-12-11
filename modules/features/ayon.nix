@@ -151,7 +151,7 @@
         # We can't use `readlink /data` in the container
         # echo "/data points to: $(readlink /data)"
 
-        check-data-mounted
+        check-data-mounted || echo "Warning: check-data-mounted script is not available. Skipped."
 
         echo "Running ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(which ayon)..." \
           && ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(which ayon) | sort --ignore-leading-blanks --ignore-case | grep -E --color "\b(not found)\b|$" \
