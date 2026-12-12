@@ -150,6 +150,9 @@
 
         EXECUTABLE="ayon"
 
+        # Testing if we can find the required executable
+        ${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE} 2> /dev/null || echo "Error: Can't continue. Is /data mounted?" && exit 127
+
         echo "Running ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE})..." \
           && ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE}) | sort --ignore-leading-blanks --ignore-case | grep -E --color "\b(not found)\b|$" \
           && echo "Launching $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE})" \
