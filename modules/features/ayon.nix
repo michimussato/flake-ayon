@@ -146,12 +146,23 @@
       runScript-ayon-launcher = pkgs.writeScriptBin "ayon-${version-dashed}-bin" ''
         echo "Process ID:" ''${$}
 
-        echo "AYON_LAUNCHER_STORAGE_DIR is:" ''${AYON_LAUNCHER_STORAGE_DIR}
-
         EXECUTABLE="ayon"
 
         # Testing if we can find the required executable
-        ${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE} 2> /dev/null || echo "Error: Can't continue. Is /data mounted?" && exit 127
+        ${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE} 2> /dev/null
+        RESULT=''${?}
+        case ''${RESULT} in
+          0)
+            echo "Launching..."
+            ;;
+          *)
+            echo "Error: Can't continue. Is /data mounted?"
+            echo "Return code: ''${RESULT}"
+            exit ''${RESULT}
+            ;;
+        esac
+
+        echo "AYON_LAUNCHER_STORAGE_DIR is:" ''${AYON_LAUNCHER_STORAGE_DIR}
 
         echo "Running ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE})..." \
           && ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE}) | sort --ignore-leading-blanks --ignore-case | grep -E --color "\b(not found)\b|$" \
@@ -194,13 +205,13 @@
         packages = pkgs-dev-ayon;
         name = "ayon-${version-dashed}-devshell";
         motd = ''
+          Discovered binaries:
+          $(find ${path} -maxdepth 1 -type f -executable | sort)
+
           You are now in a ayon ${version} configured environment.
           Call "fhs" to setup File Hierarchy Standard.
 
           DEFAULT_ARGS = "''${DEFAULT_ARGS}"
-
-          Available commands:
-          $(find ${path} -maxdepth 1 -type f -executable | sort)
         '';
         devshell.startup.fhs.text = ''
           # `inherit profile;` does not work for devshells.
