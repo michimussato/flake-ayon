@@ -223,7 +223,7 @@
           # hence, use functions
           #
           # automatically export all functions declared here:
-          # set -a
+          set -a
 
           ayon-help() {
             set -x;
@@ -237,7 +237,7 @@
             set +x;
           }
 
-          # set +a
+          set +a
         '';
         # Custom Env:
 #        env = [
