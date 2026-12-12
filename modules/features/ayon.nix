@@ -150,13 +150,13 @@
 
         EXECUTABLE="ayon"
 
-        echo "Running ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE}))..." \
-          && ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE})) | sort --ignore-leading-blanks --ignore-case | grep -E --color "\b(not found)\b|$" \
-          && echo "Launching $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE}))" \
+        echo "Running ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE})..." \
+          && ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE}) | sort --ignore-leading-blanks --ignore-case | grep -E --color "\b(not found)\b|$" \
+          && echo "Launching $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE})" \
           && echo "- with default args \"${builtins.toString ayon-default-args}\"" \
           && echo "- with extra args \"''${@}\"" \
           && echo "..." \
-          && exec $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE})) ${builtins.toString ayon-default-args} "''${@}"
+          && exec $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE}) ${builtins.toString ayon-default-args} "''${@}"
       '';
 
     ayon-default-args = [
