@@ -148,18 +148,15 @@
 
         echo "AYON_LAUNCHER_STORAGE_DIR is:" ''${AYON_LAUNCHER_STORAGE_DIR}
 
-        # We can't use `readlink /data` in the container
-        # echo "/data points to: $(readlink /data)"
+        EXECUTABLE="ayon"
 
-        check-data-mounted || echo "Warning: check-data-mounted script is not available. Skipped."
-
-        echo "Running ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(which ayon)..." \
-          && ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(which ayon) | sort --ignore-leading-blanks --ignore-case | grep -E --color "\b(not found)\b|$" \
-          && echo "Launching $(which ayon)" \
+        echo "Running ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE}))..." \
+          && ${pkgs.lib.getBin (pkgs.glibc)}/bin/ldd $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE})) | sort --ignore-leading-blanks --ignore-case | grep -E --color "\b(not found)\b|$" \
+          && echo "Launching $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE}))" \
           && echo "- with default args \"${builtins.toString ayon-default-args}\"" \
           && echo "- with extra args \"''${@}\"" \
           && echo "..." \
-          && ayon ${builtins.toString ayon-default-args} ''${@}
+          && exec $(${pkgs.lib.getExe (pkgs.which)} ''${EXECUTABLE})) ${builtins.toString ayon-default-args} "''${@}"
       '';
 
     ayon-default-args = [
